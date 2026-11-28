@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>minovis films | Filmmaker & Videographer</title>
+  <link rel="stylesheet" href="css/stylee.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+   <!-- Fixed Dark Top Header -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="thumbnails/mini-logo.png" alt="minovis FILMS" />
+      <span>minovis<span> FILMS</span></span>
+    </a>
+
+    <nav class="nav-pill">
+      <a href="#work" class="nav-item active">Selected Work</a>
+      <a href="services.html" class="nav-item">Services</a>
+      <a href="contact.html" class="nav-item">Contact</a>
+    </nav>
+  </header>
+
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    <!-- Hero with background gear.jpg -->
+    <div class="hero">
+        <div class="hero-se">
+      <span class="hero-tag">Director &bull; Cinematographer &bull; Editor</span>
+      <h1>Crafting Cinematic Stories That Move Audiences</h1>
+      <p>Commercial films, brand documentaries, and high-impact visual storytelling shot on cinema-grade gear.</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="openModal('videos/showreal.mp4', 'minovis FILMS — Showreel', 'Cinematic showreel highlighting commercial and brand work.')">
+          &#9654; Watch 2026 Showreel
+        </button>
+        <a href="#work" class="btn btn-outline">Explore Projects</a>
+      </div>
+    </div>
+    </div>
+
+    <!-- Portfolio Section -->
+    <section id="work">
+      <div class="section-header">
+        <h2>Selected <span>Work</span></h2>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="commercial">Commercial</button>
+          <button class="filter-btn" data-filter="documentary">Documentary</button>
+          <button class="filter-btn" data-filter="music">Music Video</button>
+        </div>
+      </div>
+        
+      <div class="video-grid"> 
+
+        <!-- Project 1 -->
+        <div class="video-card" data-category="commercial" onclick="openModal('videos/showreal.mp4', 'stage Performance — sky rockers show', '4K anamorphic show high lights filmed on location with dynamic gimbal tracking. This was Bunda with sky rockers')">
+          <div class="thumbnail-wrapper">
+            <img src="photos/gear1.jpg" alt="Commercial Brand Film" />
+            <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+            <span class="duration-badge">01:05</span>
+          </div>
+          <div class="video-info">
+            <span class="video-category">Commercial</span>
+            <h3>stage Performance — sky rockers show</h3>
+            <p>4K anamorphic show high lights filmed on location with dynamic gimbal tracking. This was Bunda with sky rockers</p>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="video-card" data-category="documentary" onclick="openModal('https://youtu.be/kgi2Ye3TD7c?si=e6GfYlIwPDt7EA8L', 'Eugine Rein performance', 'Short documentary exploring local artisans, natural light, and authentic storytelling.')">
+          <div class="thumbnail-wrapper">
+            <img src="photos/jay.jpg" alt="Brand Documentary" />
+            <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+            <span class="duration-badge">01:12</span>
+          </div>
+          <div class="video-info">
+            <span class="video-category">Documentary</span>
+            <h3>stage performance</h3>
+            <p>Short documentary exploring local artisans, natural light, and authentic storytelling.</p>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="video-card" data-category="music" onclick="openModal('https://youtu.be/vbaV-iu4lOE?si=kM1SbI0olXtZlnSH', 'jaules — usamadabwe Official Video', 'High-contrast neon lighting, stylized color grade, and rhythm-driven cuts.')">
+          <div class="thumbnail-wrapper">
+            <img src="photos/him.jpg" alt="Music Video" />
+            <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+            <span class="duration-badge">02:54</span>
+          </div>
+          <div class="video-info">
+            <span class="video-category">Music Video</span>
+            <h3>usamadabwe by jaules — Official Video</h3>
+            <p>High-contrast neon lighting, stylized color grade, and rhythm-driven cuts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+      <div class="cta-content">
+        <h2>Ready to bring your vision to life?</h2>
+        <p>Explore our production packages or get in touch to book your shoot.</p>
+      </div>
+      <div class="btn-group">
+        <a href="services.html" class="btn btn-outline">View Services</a>
+        <a href="contact.html" class="btn btn-primary">Book a Shoot</a>
+      </div>
+    </section>
+      
+    <!-- Interactive Auto-Scrolling Story Strip -->
+  <section class="story-strip-section" aria-label="My Story">
+    <div class="story-header">
+      <span class="story-kicker">BEHIND THE LENS</span>
+      <h2>meet <span>director-jay</span></h2>
+      <p>Photos move across once, return to the beginning, then stop &bull; Tap a photo to view full size</p>
+    </div>
+
+    <div class="story-marquee" id="storyMarquee">
+      <div class="story-track" id="storyTrack">
+        <figure class="story-card"
+          data-full-src="photos/jay.jpg"
+          data-title="Chapter 01 — Picking Up the Camera"
+          data-story="Capturing everyday moments before turning passion into filmmaking.">
+          <img src="photos/jay.jpg" alt="Picking up the camera" />
+          <figcaption>
+            <span class="story-year">CHAPTER 01</span>
+            <h3>Picking Up the Camera</h3>
+            <p>Capturing everyday moments before turning passion into filmmaking.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="story-card"
+          data-full-src="photos/sog.jpg"
+          data-title="Chapter 02 — Chasing Natural Light"
+          data-story="Early mornings on set setting up framing, movement, and mood.">
+          <img src="photos/sog.jpg" alt="Chasing natural light" />
+          <figcaption>
+            <span class="story-year">CHAPTER 02</span>
+            <h3>Chasing Natural Light</h3>
+            <p>Early mornings on set setting up framing, movement, and mood.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="story-card"
+          data-full-src="photos/editing.jpg"
+          data-title="Chapter 03 — Shaping the Edit"
+          data-story="Where pacing, sound, and color bring raw footage to life.">
+          <img src="photos/editing.jpg" alt="Shaping the edit" />
+          <figcaption>
+            <span class="story-year">CHAPTER 03</span>
+            <h3>Shaping the Edit</h3>
+            <p>Where pacing, sound, and color bring raw footage to life.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="story-card"
+          data-full-src="photos/jay12.jpg"
+          data-title="Chapter 04 — Stories That Connect"
+          data-story="Helping brands, artists, and creators tell unforgettable visual stories.">
+          <img src="photos/jay12.jpg" alt="Stories that connect" />
+          <figcaption>
+            <span class="story-year">CHAPTER 04</span>
+            <h3>Stories That Connect</h3>
+            <p>Helping brands, artists, and creators tell unforgettable visual stories.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="storyLightbox" class="story-lightbox" aria-hidden="true">
+    <div class="story-lightbox-backdrop" id="storyLightboxBackdrop">
+      <div class="story-lightbox-frame">
+        <img id="storyLightboxImg" src="" alt="" />
+        <div class="story-lightbox-caption">
+          <h3 id="storyLightboxTitle"></h3>
+          <p id="storyLightboxDesc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+    <footer>
+      <p>&copy; 2026 minovis <span>FILMS</span>. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Video Lightbox Modal -->
+  <div id="videoModal" class="modal" aria-hidden="true" onclick="closeModalOnOutsideClick(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="rec-indicator"><span class="dot"></span> NOW PLAYING</span>
+          <h3 id="modalTitle">Project Title</h3>
+        </div>
+        <button class="close-modal" onclick="closeModal()" aria-label="Close video">&times;</button>
+      </div>
+      <div class="video-container">
+        <video id="localVideoPlayer" controls playsinline preload="metadata" style="display:none;"></video>
+        <iframe id="modalVideoFrame" src="" title="minovis Player" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p id="modalDescription" class="modal-desc"></p>
+    </div>
+  </div>
+
+  <script src="js/index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us Now | minovis FILMS</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/stylee.css" />
+  <link rel="stylesheet" href="css/contastyle.css" />
+</head>
+<body>
+    
+  <div class="ambient-glow"></div>
+
+  <!-- Fixed Dark Top Header -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="thumbnails/mini-logo.png" alt="minovis FILMS" />
+      <span>minovis<span> FILMS</span></span>
+    </a>
+
+    <nav class="nav-pill">
+      <a href="index.html" class="nav-item">Home</a>
+      <a href="services.html" class="nav-item">Services</a>
+      <a href="contact.html" class="nav-item active">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Contact Section -->
+  <main class="contact-container">
+    <!-- Left Column: Direct Social & Contact Channels -->
+    <section class="contact-info">
+      <div class="badge"><span class="rec-dot"></span> AVAILABLE FOR BOOKINGS</div>
+      <h1>Let’s Shoot Your Next Project.</h1>
+      <p class="subtitle">
+        Commercials, music videos, weddings, or brand reels—reach out directly on your preferred platform or send a project brief.
+      </p>
+
+      <!-- Social Links Grid -->
+      <div class="social-grid">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/265984219277?text=Hi!%20I%20saw%20your%20videography%20portfolio%20and%20would%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="social-card whatsapp">
+          <div class="icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="card-text">
+            <h3>WhatsApp</h3>
+            <span>Fastest response &amp; quick chat</span>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/minovisfilms?bqrl=MnlvaTB3Z3pya2p1" target="_blank" rel="noopener noreferrer" class="social-card instagram">
+          <div class="icon-box"><i class="fa-brands fa-instagram"></i></div>
+          <div class="card-text">
+            <h3>Instagram</h3>
+            <span>@minovisfilms • Reels &amp; BTS</span>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@director_jay2?_r=1&_t=ZS-9BVtccLDzvg" target="_blank" rel="noopener noreferrer" class="social-card tiktok">
+          <div class="icon-box"><i class="fa-brands fa-tiktok"></i></div>
+          <div class="card-text">
+            <h3>TikTok</h3>
+            <span>@director_jay2 • Short-form edits</span>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/19zEKvCrLJ/" target="_blank" rel="noopener noreferrer" class="social-card facebook">
+          <div class="icon-box"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="card-text">
+            <h3>Facebook</h3>
+            <span>/minovisfilms • Full films &amp; updates</span>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+      </div>
+
+      <!-- Direct Email Box with Copy Button -->
+      <div class="email-box">
+        <a href="mailto:minovisfilms@gmail.com" class="email-link">
+          <i class="fa-regular fa-envelope"></i>
+          <span id="email-address-text">minovisfilms@gmail.com</span>
+        </a>
+        <button type="button" id="copy-email-btn" class="copy-btn" title="Copy email address">
+          <i class="fa-regular fa-copy"></i> <span>Copy</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Column: Project Inquiry Form -->
+    <section class="contact-form-wrapper">
+      <h2>Send a Project Brief</h2>
+      <form id="projectForm" action="https://formspree.io/f/mqpqobbd" method="POST">
+    
+        <div class="input-group">
+          <label for="client-name">Your Name</label>
+          <input type="text" id="client-name" name="name" placeholder="omiitech" required />
+        </div>
+
+        <div class="input-group">
+          <label for="client-email">Your Email</label>
+          <input type="email" id="client-email" name="email" placeholder="omiitech@company.com" required />
+        </div>
+
+        <div class="input-group">
+          <label for="project-type">Project Type</label>
+          <select id="project-type" name="project_type">
+            <option value="" disabled selected>Select your project type</option>
+            <option value="Commercial / Brand Film">Commercial / Brand Film</option>
+            <option value="Music Video">Music Video</option>
+            <option value="Social Media Reels / TikTok">Social Media Reels / TikTok</option>
+            <option value="Event / Wedding">Event / Wedding</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="project-details">Project Details &amp; Timeline</label>
+          <textarea id="project-details" name="message" rows="4" placeholder="Tell me about your vision, shoot location, and target date..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>Send Email Inquiry</span>
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+        <button type="button" id="sendWhatsappBrief" class="submit-btn" style="margin-top: 0.75rem; background: #25D366; color: #ffffff;">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Send Brief via WhatsApp</span>
+        </button>
+
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 minovis FILMS. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Email copied to clipboard!</div>
+
+  <!-- External JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
