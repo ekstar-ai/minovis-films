@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 3. Theater-mode video modal (local MP4 + YouTube embeds)
+// 3. Theater-mode video modal (local MP4, YouTube, TikTok, Instagram, Vimeo)
 const modal = document.getElementById('videoModal');
 const localPlayer = document.getElementById('localVideoPlayer');
 const videoFrame = document.getElementById('modalVideoFrame');
@@ -196,7 +196,6 @@ let modalSession = 0;
 function loadYouTubeApi() {
   if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
   if (youtubeApiPromise) return youtubeApiPromise;
-
   youtubeApiPromise = new Promise((resolve, reject) => {
     const previousCallback = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
@@ -216,91 +215,34 @@ function loadYouTubeApi() {
   return youtubeApiPromise;
 }
 
-function getYouTubeId(url) {
+function parseVideoUrl(value) {
   try {
-    const parsed = new URL(url, window.location.href);
-    if (parsed.hostname === 'youtu.be') return parsed.pathname.slice(1).split('/')[0];
-    if (parsed.hostname.includes('youtube.com')) {
-      if (parsed.pathname === '/watch') return parsed.searchParams.get('v');
-      const match = parsed.pathname.match(/\/embed\/([\w-]+)/);
-      if (match) return match[1];
+    const u = new URL(value, window.location.href);
+    const host = u.hostname.replace(/^www\./, '').toLowerCase();
+    if (host === 'youtu.be' || host.endsWith('youtube.com')) {
+      let id = host === 'youtu.be' ? u.pathname.split('/').filter(Boolean)[0] :
+        (u.searchParams.get('v') || (u.pathname.match(/\/(?:embed|shorts|live)\/([\w-]+)/) || [])[1]);
+      if (id) return { type: 'youtube', id };
     }
-  } catch (error) {
-    console.warn('Invalid video URL:', error);
-  }
-  return null;
-}
-
-function normalizeVideoUrl(url) {
-  const id = getYouTubeId(url);
-  return id ? `https://www.youtube.com/embed/${id}` : (url || '');
-}
-
-function openModal(videoSrc, title = 'minovis FILMS', description = '') {
-  if (!modal) return;
-  const session = ++modalSession;
-  if (modalTitle) modalTitle.textContent = title;
-  if (modalDescription) modalDescription.textContent = description;
-
-  modal.classList.add('active');
-  modal.style.display = 'flex';
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-
-  if (localPlayer) {
-    localPlayer.pause();
-    localPlayer.removeAttribute('src');
-    localPlayer.load();
-    localPlayer.style.display = 'none';
-    // Closing the modal as soon as a local video reaches its end.
-    localPlayer.onended = () => closeModal();
-  }
-  if (youtubePlayer && typeof youtubePlayer.destroy === 'function') {
-    youtubePlayer.destroy();
-    youtubePlayer = null;
-  }
-  if (videoFrame) {
-    videoFrame.src = '';
-    videoFrame.style.display = 'none';
-  }
-
-  const youtubeId = getYouTubeId(videoSrc);
-  if (youtubeId && videoFrame) {
-    videoFrame.style.display = 'block';
-    loadYouTubeApi().then((YT) => {
-      if (session !== modalSession || !modal.classList.contains('active')) return;
-      youtubePlayer = new YT.Player('modalVideoFrame', {
-        videoId: youtubeId,
-        playerVars: { autoplay: 1, controls: 1, rel: 0, playsinline: 1 },
-        events: {
-          onStateChange: (event) => {
-            if (event.data === YT.PlayerState.ENDED) closeModal();
-          },
-          onError: (event) => console.warn('YouTube playback error:', event.data)
-        }
-      });
-    }).catch((error) => {
-      console.error(error);
-      if (session === modalSession) closeModal();
-    });
-  } else if (videoSrc && localPlayer) {
-    localPlayer.style.display = 'block';
-    localPlayer.src = videoSrc;
-    localPlayer.load();
-    localPlayer.play().catch(() => {
-      // Autoplay can be blocked by browser settings; the controls remain available.
-      localPlayer.controls = true;
-    });
+    if (host === 'tiktok.com' || host.endsWith('.tiktok.com')) {
+      const match = u.pathname.match(/\/video\/(\d+)/);
+      if (match) return { type: 'tiktok', id: match[1] };
+    }
+    if (host === 'instagram.com' || host.endsWith('.instagram.com')) {
+      const match = u.pathname.match(/^\/(?:reel|reels|p|tv)\/([\w-]+)/);
+      if (match) return { type: 'instagram', id: match[1] };
+    }
+    if (host === 'vimeo.com' || host.endsWith('.vimeo.com')) {
+      const match = u.pathname.match(/\/(\d+)/);
+      if (match) return { type: 'vimeo', id: match[1] };
+    }
+    return { type: 'direct', url: value };
+  } catch (_) {
+    return { type: 'direct', url: value };
   }
 }
 
-function closeModal() {
-  if (!modal) return;
-  modalSession += 1;
-  modal.classList.remove('active');
-  modal.style.display = 'none';
-  modal.setAttribute('aria-hidden', 'true');
-
+function stopPlayers() {
   if (localPlayer) {
     localPlayer.pause();
     localPlayer.onended = null;
@@ -316,6 +258,63 @@ function closeModal() {
     videoFrame.src = '';
     videoFrame.style.display = 'none';
   }
+}
+
+function openModal(videoSrc, title = 'minovis FILMS', description = '') {
+  if (!modal) return;
+  const session = ++modalSession;
+  if (modalTitle) modalTitle.textContent = title;
+  if (modalDescription) modalDescription.textContent = description;
+  modal.classList.add('active');
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  stopPlayers();
+
+  const video = parseVideoUrl(videoSrc || '');
+  if (video.type === 'youtube' && videoFrame) {
+    videoFrame.style.display = 'block';
+    loadYouTubeApi().then((YT) => {
+      if (session !== modalSession || !modal.classList.contains('active')) return;
+      youtubePlayer = new YT.Player('modalVideoFrame', {
+        videoId: video.id,
+        playerVars: { autoplay: 1, controls: 1, rel: 0, playsinline: 1 },
+        events: { onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) closeModal(); },
+          onError: (e) => console.warn('YouTube playback error:', e.data) }
+      });
+    }).catch((e) => console.error(e));
+    return;
+  }
+
+  if (videoFrame && ['tiktok', 'instagram', 'vimeo'].includes(video.type)) {
+    const embeds = {
+      tiktok: `https://www.tiktok.com/embed/v2/${video.id}`,
+      instagram: `https://www.instagram.com/${videoSrc.match(/\/(?:reel|reels|p|tv)\/([\w-]+)/i)?.[0]?.replace(/^\//,'') || `p/${video.id}`}/embed`,
+      vimeo: `https://player.vimeo.com/video/${video.id}?autoplay=1&title=0&byline=0`
+    };
+    videoFrame.src = embeds[video.type];
+    videoFrame.style.display = 'block';
+    videoFrame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
+    return;
+  }
+
+  if (video.type === 'direct' && localPlayer) {
+    localPlayer.style.display = 'block';
+    localPlayer.src = video.url;
+    localPlayer.controls = true;
+    localPlayer.onended = closeModal;
+    localPlayer.load();
+    localPlayer.play().catch(() => { /* User can press play using native controls. */ });
+  }
+}
+
+function closeModal() {
+  if (!modal) return;
+  modalSession += 1;
+  modal.classList.remove('active');
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden', 'true');
+  stopPlayers();
   document.body.style.overflow = '';
 }
 
@@ -327,8 +326,7 @@ document.addEventListener('keydown', (event) => {
   if (!modal || !modal.classList.contains('active')) return;
   if (event.key === 'Escape') closeModal();
   else if (event.code === 'Space' && localPlayer && localPlayer.style.display !== 'none') {
-    const target = event.target;
-    if (target && /INPUT|TEXTAREA|BUTTON/.test(target.tagName)) return;
+    if (/INPUT|TEXTAREA|BUTTON/.test(event.target?.tagName || '')) return;
     event.preventDefault();
     if (localPlayer.paused) localPlayer.play().catch(() => {});
     else localPlayer.pause();
