@@ -183,152 +183,99 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 3. Theater-mode video modal (local MP4, YouTube, TikTok, Instagram, Vimeo)
+ 
+  // 3. Theater-Mode Video Modal Controls (Local MP4 + YouTube Embeds)
 const modal = document.getElementById('videoModal');
 const localPlayer = document.getElementById('localVideoPlayer');
 const videoFrame = document.getElementById('modalVideoFrame');
 const modalTitle = document.getElementById('modalTitle');
 const modalDescription = document.getElementById('modalDescription');
-let youtubePlayer = null;
-let youtubeApiPromise = null;
-let modalSession = 0;
 
-function loadYouTubeApi() {
-  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
-  if (youtubeApiPromise) return youtubeApiPromise;
-  youtubeApiPromise = new Promise((resolve, reject) => {
-    const previousCallback = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      if (typeof previousCallback === 'function') previousCallback();
-      resolve(window.YT);
-    };
-    let script = document.querySelector('script[data-youtube-iframe-api]');
-    if (!script) {
-      script = document.createElement('script');
-      script.src = 'https://www.youtube.com/iframe_api';
-      script.async = true;
-      script.dataset.youtubeIframeApi = 'true';
-      script.onerror = () => reject(new Error('YouTube player API could not load.'));
-      document.head.appendChild(script);
-    }
-  });
-  return youtubeApiPromise;
-}
+function normalizeVideoUrl(url) {
+  if (!url) return '';
 
-function parseVideoUrl(value) {
-  try {
-    const u = new URL(value, window.location.href);
-    const host = u.hostname.replace(/^www\./, '').toLowerCase();
-    if (host === 'youtu.be' || host.endsWith('youtube.com')) {
-      let id = host === 'youtu.be' ? u.pathname.split('/').filter(Boolean)[0] :
-        (u.searchParams.get('v') || (u.pathname.match(/\/(?:embed|shorts|live)\/([\w-]+)/) || [])[1]);
-      if (id) return { type: 'youtube', id };
-    }
-    if (host === 'tiktok.com' || host.endsWith('.tiktok.com')) {
-      const match = u.pathname.match(/\/video\/(\d+)/);
-      if (match) return { type: 'tiktok', id: match[1] };
-    }
-    if (host === 'instagram.com' || host.endsWith('.instagram.com')) {
-      const match = u.pathname.match(/^\/(?:reel|reels|p|tv)\/([\w-]+)/);
-      if (match) return { type: 'instagram', id: match[1] };
-    }
-    if (host === 'vimeo.com' || host.endsWith('.vimeo.com')) {
-      const match = u.pathname.match(/\/(\d+)/);
-      if (match) return { type: 'vimeo', id: match[1] };
-    }
-    return { type: 'direct', url: value };
-  } catch (_) {
-    return { type: 'direct', url: value };
+  // youtu.be/VIDEO_ID -> https://www.youtube.com/embed/VIDEO_ID
+  const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+  if (shortMatch && shortMatch[1]) {
+    return `https://www.youtube.com/embed/${shortMatch[1]}`;
   }
-}
 
-function stopPlayers() {
-  if (localPlayer) {
-    localPlayer.pause();
-    localPlayer.onended = null;
-    localPlayer.removeAttribute('src');
-    localPlayer.load();
-    localPlayer.style.display = 'none';
+  // youtube.com/watch?v=VIDEO_ID -> https://www.youtube.com/embed/VIDEO_ID
+  const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+  if (watchMatch && watchMatch[1]) {
+    return `https://www.youtube.com/embed/${watchMatch[1]}`;
   }
-  if (youtubePlayer && typeof youtubePlayer.destroy === 'function') {
-    youtubePlayer.destroy();
-    youtubePlayer = null;
-  }
-  if (videoFrame) {
-    videoFrame.src = '';
-    videoFrame.style.display = 'none';
-  }
+
+  return url;
 }
 
 function openModal(videoSrc, title = 'minovis FILMS', description = '') {
   if (!modal) return;
-  const session = ++modalSession;
+
   if (modalTitle) modalTitle.textContent = title;
   if (modalDescription) modalDescription.textContent = description;
-  modal.classList.add('active');
+
+  const formattedSrc = normalizeVideoUrl(videoSrc);
+  const isEmbed =
+    formattedSrc.includes('youtube.com/embed') ||
+    formattedSrc.includes('player.vimeo.com');
+
   modal.style.display = 'flex';
-  modal.setAttribute('aria-hidden', 'false');
+  modal.classList.add('active');
   document.body.style.overflow = 'hidden';
-  stopPlayers();
 
-  const video = parseVideoUrl(videoSrc || '');
-  if (video.type === 'youtube' && videoFrame) {
+  if (isEmbed && videoFrame) {
+    if (localPlayer) {
+      localPlayer.pause();
+      localPlayer.style.display = 'none';
+    }
     videoFrame.style.display = 'block';
-    loadYouTubeApi().then((YT) => {
-      if (session !== modalSession || !modal.classList.contains('active')) return;
-      youtubePlayer = new YT.Player('modalVideoFrame', {
-        videoId: video.id,
-        playerVars: { autoplay: 1, controls: 1, rel: 0, playsinline: 1 },
-        events: { onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) closeModal(); },
-          onError: (e) => console.warn('YouTube playback error:', e.data) }
-      });
-    }).catch((e) => console.error(e));
-    return;
-  }
-
-  if (videoFrame && ['tiktok', 'instagram', 'vimeo'].includes(video.type)) {
-    const embeds = {
-      tiktok: `https://www.tiktok.com/embed/v2/${video.id}`,
-      instagram: `https://www.instagram.com/${videoSrc.match(/\/(?:reel|reels|p|tv)\/([\w-]+)/i)?.[0]?.replace(/^\//,'') || `p/${video.id}`}/embed`,
-      vimeo: `https://player.vimeo.com/video/${video.id}?autoplay=1&title=0&byline=0`
-    };
-    videoFrame.src = embeds[video.type];
-    videoFrame.style.display = 'block';
-    videoFrame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
-    return;
-  }
-
-  if (video.type === 'direct' && localPlayer) {
+    const separator = formattedSrc.includes('?') ? '&' : '?';
+    videoFrame.src = `${formattedSrc}${separator}autoplay=1`;
+  } else if (localPlayer) {
+    if (videoFrame) {
+      videoFrame.src = '';
+      videoFrame.style.display = 'none';
+    }
     localPlayer.style.display = 'block';
-    localPlayer.src = video.url;
-    localPlayer.controls = true;
-    localPlayer.onended = closeModal;
+    localPlayer.src = formattedSrc;
     localPlayer.load();
-    localPlayer.play().catch(() => { /* User can press play using native controls. */ });
+    localPlayer.play().catch(() => {
+      localPlayer.controls = true;
+    });
   }
 }
 
 function closeModal() {
   if (!modal) return;
-  modalSession += 1;
   modal.classList.remove('active');
   modal.style.display = 'none';
-  modal.setAttribute('aria-hidden', 'true');
-  stopPlayers();
+
+  if (localPlayer) {
+    localPlayer.pause();
+    localPlayer.removeAttribute('src');
+    localPlayer.load();
+  }
+  if (videoFrame) {
+    videoFrame.src = '';
+  }
+
   document.body.style.overflow = '';
 }
 
 function closeModalOnOutsideClick(event) {
-  if (event.target === modal) closeModal();
+  if (event.target === modal) {
+    closeModal();
+  }
 }
 
-document.addEventListener('keydown', (event) => {
+document.addEventListener('keydown', (e) => {
   if (!modal || !modal.classList.contains('active')) return;
-  if (event.key === 'Escape') closeModal();
-  else if (event.code === 'Space' && localPlayer && localPlayer.style.display !== 'none') {
-    if (/INPUT|TEXTAREA|BUTTON/.test(event.target?.tagName || '')) return;
-    event.preventDefault();
-    if (localPlayer.paused) localPlayer.play().catch(() => {});
-    else localPlayer.pause();
+
+  if (e.key === 'Escape') {
+    closeModal();
+  } else if (e.code === 'Space' && localPlayer && localPlayer.style.display !== 'none') {
+    e.preventDefault();
+    localPlayer.paused ? localPlayer.play() : localPlayer.pause();
   }
 });
