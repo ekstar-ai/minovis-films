@@ -3,99 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>minovis films | Filmmaker & Videographer</title>
-  <link rel="stylesheet" href="css/stylee.css">
-  <link rel="stylesheet" href="css/modal.css">
+  <title>minovis FILMS | Filmmaker &amp; Videographer</title><meta name="description" content="Videography for weddings, brands and events.">
+  <link rel="stylesheet" href="style/style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="ambient-glow"></div>
 
-   <!-- Fixed Dark Top Header -->
+  <!-- Fixed Dark Top Header -->
   <header class="navbar">
-    <a href="index.html" class="logo">
-      <img src="thumbnails/mini-logo.png" alt="minovis FILMS" />
-      <span>minovis<span> FILMS</span></span>
+    <a href="index.html" class="logo" aria-label="minovis FILMS Home">
+      <img class="brand-logo brand-logo--dark" src="thumbnail/logo-dack.png" alt="minovis FILMS" />
+      <img class="brand-logo brand-logo--light" src="thumbnail/logo-light.png" alt="minovis FILMS" />
     </a>
 
-    <nav class="nav-pill">
+    <nav class="nav-pill" aria-label="Primary">
       <a href="#work" class="nav-item active">Selected Work</a>
       <a href="services.html" class="nav-item">Services</a>
       <a href="contact.html" class="nav-item">Contact</a>
     </nav>
+
+    <button
+      type="button"
+      class="drawer-toggle"
+      id="drawerOpenBtn"
+      aria-label="Open menu drawer"
+      aria-controls="lightDrawer"
+      aria-expanded="false"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
   </header>
 
+  <!-- Right-Side Light Drawer Sidebar -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="side-drawer side-drawer--light" id="lightDrawer" aria-hidden="true" aria-label="Quick navigation">
+    <div class="drawer-header">
+      <img src="thumbnail/logo-light.png" alt="minovis FILMS" class="drawer-logo" />
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <p class="drawer-kicker">Studio Drawer</p>
+      <ul class="drawer-links">
+        <li><a href="#work"><i class="fa-solid fa-film"></i> Selected Work</a></li>
+        <li><a href="#about-gear"><i class="fa-solid fa-camera"></i> About &amp; Gear</a></li>
+        <li><a href="#testimonials"><i class="fa-solid fa-quote-left"></i> Client Proof</a></li>
+        <li><a href="#faq"><i class="fa-solid fa-circle-question"></i> FAQ &amp; Turnaround</a></li>
+        <li><a href="services.html"><i class="fa-solid fa-sliders"></i> Services &amp; Rates</a></li>
+        <li><a href="contact.html"><i class="fa-solid fa-paper-plane"></i> Book a Shoot</a></li>
+      </ul>
+
+      <div class="drawer-card">
+        <h3>Client Review Links</h3>
+        <p>Private cuts, revisions, and masters are shared via Frame.io, Vimeo Review, or Google Drive.</p>
+        <a href="contact.html?service=Client%20Review%20Link" class="drawer-cta">Request Review Link</a>
+      </div>
+    </div>
+  </aside>
 
   <!-- Main Content Wrapper -->
   <main class="main-content">
-    <!-- Hero with background gear.jpg -->
+    <!-- Hero -->
     <div class="hero">
-        <div class="hero-se">
-      <span class="hero-tag">Director &bull; Cinematographer &bull; Editor</span>
-      <h1>Crafting Cinematic Stories That Move Audiences</h1>
-      <p>Commercial films, brand documentaries, and high-impact visual storytelling shot on cinema-grade gear.</p>
-      <div class="btn-group">
-        <button class="btn btn-primary" onclick="openModal('videos/showreal.mp4', 'minovis FILMS — Showreel', 'Cinematic showreel highlighting commercial and brand work.')">
-          &#9654; Watch 2026 Showreel
-        </button>
-        <a href="#work" class="btn btn-outline">Explore Projects</a>
+      <div class="hero-se">
+        <span class="hero-tag">Director &bull; Cinematographer &bull; Editor</span>
+        <h1 class="maini">Crafting Cinematic Stories That Move Audiences</h1>
+        <p>Commercial films, brand documentaries, and high-impact visual storytelling shot on cinema-grade gear.</p>
+        <div class="btn-group">
+          <button
+            type="button"
+            class="btn btn-primary"
+            onclick="openModal(
+              'videos/showreel.mp4',
+              'minovis FILMS — 2026 Showreel',
+              'Cinematic showreel highlighting commercial, stage, and brand work.',
+              { client: 'Studio Reel', role: 'Director / DP / Editor', credits: 'Color & Sound: minovis FILMS' }
+            )"
+          >
+            &#9654; Watch 2026 Showreel
+          </button>
+          <a href="#work" class="btn btn-outline">Explore Projects</a>
+        </div>
       </div>
-    </div>
     </div>
 
     <!-- Portfolio Section -->
     <section id="work">
       <div class="section-header">
-        <h2>Selected <span>Work</span></h2>
+        <h2 class="maini">Selected <span>Work</span></h2>
         <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="commercial">Commercial</button>
-          <button class="filter-btn" data-filter="documentary">Documentary</button>
-          <button class="filter-btn" data-filter="music">Music Video</button>
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="commercial">Commercial</button>
+          <button type="button" class="filter-btn" data-filter="documentary">Documentary</button>
+          <button type="button" class="filter-btn" data-filter="music">Music Video</button>
         </div>
       </div>
-        
-      <div class="video-grid"> 
 
+      <div class="video-grid">
         <!-- Project 1 -->
-        <div class="video-card" data-category="commercial" onclick="openModal('videos/showreal.mp4', 'stage Performance — sky rockers show', '4K anamorphic show high lights filmed on location with dynamic gimbal tracking. This was Bunda with sky rockers')">
+        <article
+          class="video-card"
+          data-category="commercial"
+          onclick="openModal(
+            'videos/showreal.mp4',
+            'Stage Performance — Sky Rockers Show',
+            '4K show highlights filmed on location with dynamic gimbal tracking at Bunda.',
+            { client: 'Sky Rockers', role: 'Cinematographer & Editor', credits: 'BTS Stills: photos/gear1.jpg' }
+          )"
+        >
           <div class="thumbnail-wrapper">
             <img src="photos/gear1.jpg" alt="Commercial Brand Film" />
             <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+            <span class="ratio-badge">16:9</span>
             <span class="duration-badge">01:05</span>
           </div>
           <div class="video-info">
             <span class="video-category">Commercial</span>
-            <h3>stage Performance — sky rockers show</h3>
-            <p>4K anamorphic show high lights filmed on location with dynamic gimbal tracking. This was Bunda with sky rockers</p>
+            <h3>Stage Performance — Sky Rockers Show</h3>
+            <p>4K show highlights filmed on location with dynamic gimbal tracking at Bunda.</p>
           </div>
-        </div>
+        </article>
 
         <!-- Project 2 -->
-        <div class="video-card" data-category="documentary" onclick="openModal('https://youtu.be/kgi2Ye3TD7c?si=e6GfYlIwPDt7EA8L', 'Eugine Rein performance', 'Short documentary exploring local artisans, natural light, and authentic storytelling.')">
+        <article
+          class="video-card"
+          data-category="documentary"
+          onclick="openModal(
+            'https://youtu.be/kgi2Ye3TD7c?si=e6GfYlIwPDt7EA8L',
+            'Eugine Rein Performance',
+            'Short documentary exploring live performance, natural light, and authentic storytelling.',
+            { client: 'Eugine Rein', role: 'Director & Colorist', credits: 'Location: Live Stage' }
+          )"
+        >
           <div class="thumbnail-wrapper">
             <img src="photos/jay.jpg" alt="Brand Documentary" />
             <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+            <span class="ratio-badge">16:9</span>
             <span class="duration-badge">01:12</span>
           </div>
           <div class="video-info">
             <span class="video-category">Documentary</span>
-            <h3>stage performance</h3>
-            <p>Short documentary exploring local artisans, natural light, and authentic storytelling.</p>
+            <h3>Stage Performance</h3>
+            <p>Short documentary exploring natural light, movement, and authentic storytelling.</p>
           </div>
-        </div>
+        </article>
 
         <!-- Project 3 -->
-        <div class="video-card" data-category="music" onclick="openModal('https://youtu.be/vbaV-iu4lOE?si=kM1SbI0olXtZlnSH', 'jaules — usamadabwe Official Video', 'High-contrast neon lighting, stylized color grade, and rhythm-driven cuts.')">
+        <article
+          class="video-card"
+          data-category="music"
+          onclick="openModal(
+            'https://youtu.be/vbaV-iu4lOE?si=kM1SbI0olXtZlnSH',
+            'Usamadabwe by Jaules — Official Video',
+            'High-contrast lighting, stylized color grade, and rhythm-driven cuts.',
+            { client: 'Jaules', role: 'Director, DP & Editor', credits: 'Official Music Video' }
+          )"
+        >
           <div class="thumbnail-wrapper">
             <img src="photos/him.jpg" alt="Music Video" />
             <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+            <span class="ratio-badge">16:9</span>
             <span class="duration-badge">02:54</span>
           </div>
           <div class="video-info">
             <span class="video-category">Music Video</span>
-            <h3>usamadabwe by jaules — Official Video</h3>
-            <p>High-contrast neon lighting, stylized color grade, and rhythm-driven cuts.</p>
+            <h3>Usamadabwe by Jaules — Official Video</h3>
+            <p>High-contrast lighting, stylized color grade, and rhythm-driven cuts.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About & Gear Section -->
+    <section id="about-gear" class="info-section">
+      <div class="about-grid">
+        <div class="about-media">
+          <img src="photos/jay1.jpg" alt="Director Jay on set" />
+        </div>
+        <div class="about-copy">
+          <span class="story-kicker">ABOUT &amp; GEAR</span>
+          <h2 class="maini">Director-Led <span>Visual Craft</span></h2>
+          <p>
+            Based in Malawi and available for regional travel, minovis FILMS partners with artists,
+            brands, and event organizers to deliver crisp pacing, intentional lighting, and clean audio.
+          </p>
+          <div class="gear-tags">
+            <span>4K Cinema &amp; Hybrid Cameras</span>
+            <span>Gimbal &amp; Motion Control</span>
+            <span>Wireless Audio Capture</span>
+            <span>DaVinci Resolve Grading</span>
+            <span>16:9 &amp; 9:16 Deliverables</span>
           </div>
         </div>
       </div>
@@ -104,7 +205,7 @@
     <!-- CTA Banner -->
     <section class="cta-banner">
       <div class="cta-content">
-        <h2>Ready to bring your vision to life?</h2>
+        <h2 class="maini">Ready to bring your vision to life?</h2>
         <p>Explore our production packages or get in touch to book your shoot.</p>
       </div>
       <div class="btn-group">
@@ -112,67 +213,111 @@
         <a href="contact.html" class="btn btn-primary">Book a Shoot</a>
       </div>
     </section>
-      
+
     <!-- Interactive Auto-Scrolling Story Strip -->
-  <section class="story-strip-section" aria-label="My Story">
-    <div class="story-header">
-      <span class="story-kicker">BEHIND THE LENS</span>
-      <h2>meet <span>director-jay</span></h2>
-      <p>Photos move across once, return to the beginning, then stop &bull; Tap a photo to view full size</p>
-    </div>
-
-    <div class="story-marquee" id="storyMarquee">
-      <div class="story-track" id="storyTrack">
-        <figure class="story-card"
-          data-full-src="photos/jay.jpg"
-          data-title="Chapter 01 — Picking Up the Camera"
-          data-story="Capturing everyday moments before turning passion into filmmaking.">
-          <img src="photos/jay.jpg" alt="Picking up the camera" />
-          <figcaption>
-            <span class="story-year">CHAPTER 01</span>
-            <h3>Picking Up the Camera</h3>
-            <p>Capturing everyday moments before turning passion into filmmaking.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="story-card"
-          data-full-src="photos/sog.jpg"
-          data-title="Chapter 02 — Chasing Natural Light"
-          data-story="Early mornings on set setting up framing, movement, and mood.">
-          <img src="photos/sog.jpg" alt="Chasing natural light" />
-          <figcaption>
-            <span class="story-year">CHAPTER 02</span>
-            <h3>Chasing Natural Light</h3>
-            <p>Early mornings on set setting up framing, movement, and mood.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="story-card"
-          data-full-src="photos/editing.jpg"
-          data-title="Chapter 03 — Shaping the Edit"
-          data-story="Where pacing, sound, and color bring raw footage to life.">
-          <img src="photos/editing.jpg" alt="Shaping the edit" />
-          <figcaption>
-            <span class="story-year">CHAPTER 03</span>
-            <h3>Shaping the Edit</h3>
-            <p>Where pacing, sound, and color bring raw footage to life.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="story-card"
-          data-full-src="photos/jay12.jpg"
-          data-title="Chapter 04 — Stories That Connect"
-          data-story="Helping brands, artists, and creators tell unforgettable visual stories.">
-          <img src="photos/jay12.jpg" alt="Stories that connect" />
-          <figcaption>
-            <span class="story-year">CHAPTER 04</span>
-            <h3>Stories That Connect</h3>
-            <p>Helping brands, artists, and creators tell unforgettable visual stories.</p>
-          </figcaption>
-        </figure>
+    <section class="story-strip-section" aria-label="My Story">
+      <div class="story-header">
+        <span class="story-kicker">BEHIND THE LENS</span>
+        <h2 class="maini">Meet <span>Director-Jay</span></h2>
+        <p>Tap a photo to view full size &bull; Swipe to reverse &bull; Tap strip to pause</p>
       </div>
-    </div>
-  </section>
+
+      <div class="story-marquee" id="storyMarquee">
+        <div class="story-track" id="storyTrack">
+          <figure class="story-card" data-full-src="photos/jay.jpg" data-title="Chapter 01 — Picking Up the Camera" data-story="Capturing everyday moments before turning passion into filmmaking.">
+            <img src="photos/jay.jpg" alt="Picking up the camera" />
+            <figcaption>
+              <span class="story-year">CHAPTER 01</span>
+              <h3 class="headi">Picking Up the Camera</h3>
+              <p>Capturing everyday moments before turning passion into filmmaking.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="story-card" data-full-src="photos/sog.jpg" data-title="Chapter 02 — Chasing Natural Light" data-story="Early mornings on set setting up framing, movement, and mood.">
+            <img src="photos/sog.jpg" alt="Chasing natural light" />
+            <figcaption>
+              <span class="story-year">CHAPTER 02</span>
+              <h3 class="headi">Chasing Natural Light</h3>
+              <p>Early mornings on set setting up framing, movement, and mood.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="story-card" data-full-src="photos/editing.jpg" data-title="Chapter 03 — Shaping the Edit" data-story="Where pacing, sound, and color bring raw footage to life.">
+            <img src="photos/editing.jpg" alt="Shaping the edit" />
+            <figcaption>
+              <span class="story-year">CHAPTER 03</span>
+              <h3 class="headi">Shaping the Edit</h3>
+              <p>Where pacing, sound, and color bring raw footage to life.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="story-card" data-full-src="photos/jay12.jpg" data-title="Chapter 04 — Stories That Connect" data-story="Helping brands, artists, and creators tell unforgettable visual stories.">
+            <img src="photos/jay12.jpg" alt="Stories that connect" />
+            <figcaption>
+              <span class="story-year">CHAPTER 04</span>
+              <h3 class="headi">Stories That Connect</h3>
+              <p>Helping brands, artists, and creators tell unforgettable visual stories.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials & Collaborators -->
+    <section id="testimonials" class="info-section">
+      <div class="section-header">
+        <h2 class="maini">Client <span>Proof</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <blockquote class="quote-card">
+          <p>"Fast turnaround, sharp framing, and zero stress on shoot day. Our stage recap drove immediate bookings."</p>
+          <footer>— Sky Rockers, event organizer</footer>
+        </blockquote>
+        <blockquote class="quote-card">
+          <p>"my video was shot in poor lighing room but I was surprised to see the outcome, it is so amazing"</p>
+          <footer>— Jaules, Artist Visuals</footer>
+        </blockquote>
+      </div>
+      <blockquote class="quote-card">
+          <p>"Turned raw concepts into a cohesive visual release that felt intentional from the first frame."</p>
+          <footer>-SOG</footer>
+        </blockquote>
+      </div>
+      <div class="maini">
+      <div class="proof-strip" aria-label="Selected collaborators">
+        <span>Sky Rockers</span>
+        <span>jaules</span>
+        <span>SOG</span>
+        <span>Bunda catholic</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="info-section">
+      <div class="section-header">
+        <h2 class="maini">Booking <span>FAQ</span></h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What is the typical turnaround time?</summary>
+          <p>Reels and social cutdowns usually deliver in 3–5 days; music videos, documentaries, and commercial masters take 1–3 weeks depending on scope.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you travel outside Lilongwe?</summary>
+          <p>Yes. Local shoots are straightforward to schedule, and travel/lodging is itemized transparently for out-of-town or cross-border productions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How many revision rounds are included?</summary>
+          <p>Most packages include two structured revision rounds on the edit and color pass, shared via private review links.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <p class="headf">&copy; 2026 minovis <span>FILMS</span>. All rights reserved.</p>
+    </footer>
+  </main>
 
   <!-- Full-Screen Photo Lightbox -->
   <div id="storyLightbox" class="story-lightbox" aria-hidden="true">
@@ -186,32 +331,27 @@
       </div>
     </div>
   </div>
-  
-
-    <footer>
-      <p>&copy; 2026 minovis <span>FILMS</span>. All rights reserved.</p>
-    </footer>
-  </main>
 
   <!-- Video Lightbox Modal -->
-  <div id="videoModal" class="modal" aria-hidden="true" onclick="closeModalOnOutsideClick(event)">
+  <div id="videoModal" class="modal" onclick="closeModalOnOutsideClick(event)">
     <div class="modal-content">
       <div class="modal-header">
         <div class="modal-title-group">
           <span class="rec-indicator"><span class="dot"></span> NOW PLAYING</span>
           <h3 id="modalTitle">Project Title</h3>
         </div>
-        <button class="close-modal" onclick="closeModal()" aria-label="Close video">&times;</button>
+        <button type="button" class="close-modal" onclick="closeModal()" aria-label="Close video">&times;</button>
       </div>
       <div class="video-container">
         <video id="localVideoPlayer" controls playsinline preload="metadata" style="display:none;"></video>
         <iframe id="modalVideoFrame" src="" title="minovis Player" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
       <p id="modalDescription" class="modal-desc"></p>
+      <div id="modalMeta" class="modal-meta"></div>
     </div>
   </div>
 
-  <script src="js/index.js"></script>
-
+  <script src="js/app.js"></script>
+  
 </body>
 </html>
