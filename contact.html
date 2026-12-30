@@ -4,84 +4,110 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us Now | minovis FILMS</title>
-  <!-- Font Awesome -->
+  <meta name="description" content="Book Minovis Films for your next video." />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- External CSS -->
-  <link rel="stylesheet" href="css/stylee.css" />
-  <link rel="stylesheet" href="css/contastyle.css" />
+  <link rel="stylesheet" href="style/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 </head>
 <body>
-    
   <div class="ambient-glow"></div>
 
-  <!-- Fixed Dark Top Header -->
   <header class="navbar">
-    <a href="index.html" class="logo">
-      <img src="thumbnails/mini-logo.png" alt="minovis FILMS" />
-      <span>minovis<span> FILMS</span></span>
+    <a href="index.html" class="logo" aria-label="minovis FILMS Home">
+      <img class="brand-logo brand-logo--dark" src="thumbnail/logo-dack.png" alt="minovis FILMS" />
+      <img class="brand-logo brand-logo--light" src="thumbnail/logo-light.png" alt="minovis FILMS" />
     </a>
 
-    <nav class="nav-pill">
+    <nav class="nav-pill" aria-label="Primary">
       <a href="index.html" class="nav-item">Home</a>
       <a href="services.html" class="nav-item">Services</a>
       <a href="contact.html" class="nav-item active">Contact</a>
     </nav>
+
+    <button
+      type="button"
+      class="drawer-toggle"
+      id="drawerOpenBtn"
+      aria-label="Open menu drawer"
+      aria-controls="lightDrawer"
+      aria-expanded="false"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
   </header>
 
-  <!-- Main Contact Section -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="side-drawer side-drawer--light" id="lightDrawer" aria-hidden="true" aria-label="Quick navigation">
+    <div class="drawer-header">
+      <img src="thumbnail/logo-light.png" alt="minovis FILMS" class="drawer-logo" />
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <p class="drawer-kicker">Studio Drawer</p>
+      <ul class="drawer-links">
+        <li><a href="index.html#work"><i class="fa-solid fa-film"></i> Selected Work</a></li>
+        <li><a href="index.html#about-gear"><i class="fa-solid fa-camera"></i> About &amp; Gear</a></li>
+        <li><a href="services.html"><i class="fa-solid fa-sliders"></i> Services &amp; Rates</a></li>
+        <li><a href="index.html#faq"><i class="fa-solid fa-circle-question"></i> FAQ &amp; Turnaround</a></li>
+      </ul>
+
+      <div class="drawer-card">
+        <h3 class="headi">Client Review Links</h3>
+        <p>Need a private review link for an existing project? Mention the project name in your brief.</p>
+        <a href="services.html" class="drawer-cta">View Packages</a>
+      </div>
+    </div>
+  </aside>
+
   <main class="contact-container">
-    <!-- Left Column: Direct Social & Contact Channels -->
     <section class="contact-info">
       <div class="badge"><span class="rec-dot"></span> AVAILABLE FOR BOOKINGS</div>
-      <h1>Let’s Shoot Your Next Project.</h1>
+      <h1 class="maini">Let’s Shoot Your Next Project.</h1>
       <p class="subtitle">
         Commercials, music videos, weddings, or brand reels—reach out directly on your preferred platform or send a project brief.
       </p>
 
-      <!-- Social Links Grid -->
       <div class="social-grid">
-        <!-- WhatsApp -->
         <a href="https://wa.me/265984219277?text=Hi!%20I%20saw%20your%20videography%20portfolio%20and%20would%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="social-card whatsapp">
           <div class="icon-box"><i class="fa-brands fa-whatsapp"></i></div>
           <div class="card-text">
-            <h3>WhatsApp</h3>
+            <h3 class="headi">WhatsApp</h3>
             <span>Fastest response &amp; quick chat</span>
           </div>
           <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
         </a>
 
-        <!-- Instagram -->
         <a href="https://www.instagram.com/minovisfilms?bqrl=MnlvaTB3Z3pya2p1" target="_blank" rel="noopener noreferrer" class="social-card instagram">
           <div class="icon-box"><i class="fa-brands fa-instagram"></i></div>
           <div class="card-text">
-            <h3>Instagram</h3>
+            <h3 class="headi">Instagram</h3>
             <span>@minovisfilms • Reels &amp; BTS</span>
           </div>
           <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
         </a>
 
-        <!-- TikTok -->
         <a href="https://www.tiktok.com/@director_jay2?_r=1&_t=ZS-9BVtccLDzvg" target="_blank" rel="noopener noreferrer" class="social-card tiktok">
           <div class="icon-box"><i class="fa-brands fa-tiktok"></i></div>
           <div class="card-text">
-            <h3>TikTok</h3>
+            <h3 class="headi">TikTok</h3>
             <span>@director_jay2 • Short-form edits</span>
           </div>
           <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
         </a>
 
-        <!-- Facebook -->
         <a href="https://www.facebook.com/share/19zEKvCrLJ/" target="_blank" rel="noopener noreferrer" class="social-card facebook">
           <div class="icon-box"><i class="fa-brands fa-facebook-f"></i></div>
           <div class="card-text">
-            <h3>Facebook</h3>
+            <h3 class="headi">Facebook</h3>
             <span>/minovisfilms • Full films &amp; updates</span>
           </div>
           <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
         </a>
       </div>
 
-      <!-- Direct Email Box with Copy Button -->
       <div class="email-box">
         <a href="mailto:minovisfilms@gmail.com" class="email-link">
           <i class="fa-regular fa-envelope"></i>
@@ -93,11 +119,9 @@
       </div>
     </section>
 
-    <!-- Right Column: Project Inquiry Form -->
     <section class="contact-form-wrapper">
-      <h2>Send a Project Brief</h2>
+      <h2 class="maini">Send a Project Brief</h2>
       <form id="projectForm" action="https://formspree.io/f/mqpqobbd" method="POST">
-    
         <div class="input-group">
           <label for="client-name">Your Name</label>
           <input type="text" id="client-name" name="name" placeholder="omiitech" required />
@@ -134,19 +158,16 @@
           <i class="fa-brands fa-whatsapp"></i>
           <span>Send Brief via WhatsApp</span>
         </button>
-
       </form>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 minovis FILMS. All rights reserved.</p>
+    <p class="headf">&copy; 2026 minovis <span>FILMS</span>. All rights reserved.</p>
   </footer>
 
-  <!-- Toast Notification -->
   <div id="toast" class="toast">Email copied to clipboard!</div>
 
-  <!-- External JavaScript -->
-  <script src="js/script.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
