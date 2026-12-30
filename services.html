@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services | minovis FILMS</title>
-  <link rel="stylesheet" href="css/stylee.css" />
-  <link rel="stylesheet" href="css/service.css" />
-  <link rel="stylesheet" href="css/service2.css" />
+  <title>Services | minovis FILMS</title><meta name="description" content="Selected video projects by Minovis Films.">
+  <link rel="stylesheet" href="style/style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     .services-hero {
       padding: 4rem 2rem;
       text-align: center;
-      background: linear-gradient(to bottom, rgba(10, 10, 12, 0.72), rgba(10, 10, 12, 0.92)),
-        url('photos/jay.jpg') no-repeat center center/cover;
+      background: linear-gradient(to bottom, rgba(10, 10, 12, 0.3),
+      rgba(10, 10, 12, 0.96)),
+        url('thumbnail/logo.jpg') no-repeat center center/cover;
       border-bottom: 1px solid var(--border);
       color: #ffffff;
     }
@@ -29,7 +31,18 @@
       margin-top: 3rem;
       margin-bottom: 1.5rem;
     }
+    .starting-rate {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(241, 85, 70, 0.14);
+      color: var(--brand-orange);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
     .book-link {
+      margin-top: auto;
       color: var(--brand-orange);
       text-decoration: none;
       font-weight: 600;
@@ -42,34 +55,71 @@
 <body>
   <!-- Fixed Dark Top Header -->
   <header class="navbar">
-    <a href="index.html" class="logo">
-      <img src="thumbnails/mini-logo.png" alt="minovis FILMS" />
-      <span>minovis<span> FILMS</span></span>
+    <a href="index.html" class="logo" aria-label="minovis FILMS Home">
+      <img class="brand-logo brand-logo--dark" src="thumbnail/logo-dack.png" alt="minovis FILMS" />
+      <img class="brand-logo brand-logo--light" src="thumbnail/logo-light.png" alt="minovis FILMS" />
     </a>
 
-    <nav class="nav-pill">
+    <nav class="nav-pill" aria-label="Primary">
       <a href="index.html" class="nav-item">Home</a>
       <a href="services.html" class="nav-item active">Services</a>
       <a href="contact.html" class="nav-item">Contact</a>
     </nav>
+
+    <button
+      type="button"
+      class="drawer-toggle"
+      id="drawerOpenBtn"
+      aria-label="Open menu drawer"
+      aria-controls="lightDrawer"
+      aria-expanded="false"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
   </header>
+
+  <!-- Right-Side Light Drawer Sidebar -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="side-drawer side-drawer--light" id="lightDrawer" aria-hidden="true" aria-label="Quick navigation">
+    <div class="drawer-header">
+      <img src="thumbnail/logo-light.png" alt="minovis FILMS" class="drawer-logo" />
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <p class="drawer-kicker">Studio Drawer</p>
+      <ul class="drawer-links">
+        <li><a href="index.html#work"><i class="fa-solid fa-film"></i> Selected Work</a></li>
+        <li><a href="index.html#about-gear"><i class="fa-solid fa-camera"></i> About &amp; Gear</a></li>
+        <li><a href="#services-grid"><i class="fa-solid fa-sliders"></i> Packages &amp; Rates</a></li>
+        <li><a href="index.html#faq"><i class="fa-solid fa-circle-question"></i> FAQ &amp; Turnaround</a></li>
+        <li><a href="contact.html"><i class="fa-solid fa-paper-plane"></i> Book a Shoot</a></li>
+      </ul>
+
+      <div class="drawer-card">
+        <h3>Client Review Links</h3>
+        <p>Draft cuts and finals are shared via Frame.io, Vimeo Review, or Google Drive.</p>
+        <a href="contact.html?service=Client%20Review%20Link" class="drawer-cta">Request Review Link</a>
+      </div>
+    </div>
+  </aside>
 
   <main class="main-content">
     <div class="services-hero">
       <span class="hero-tag">What We Do</span>
-      <h1>Cinematic Production &amp; Visual Storytelling</h1>
+      <h1 class="maini">Cinematic Production &amp; Visual Storytelling</h1>
       <p>From concept to 4K delivery, here is how we elevate your vision.</p>
     </div>
 
     <section class="services-grid" id="services-grid">
-      <!-- Service 1 -->
       <article class="service-card" data-category="commercial">
         <div class="card-top">
           <div class="service-icon"><i class="fa-solid fa-clapperboard"></i></div>
           <span class="service-number">01</span>
         </div>
         <h2>Commercial &amp; Brand Films</h2>
-        <p>High-impact promotional videos designed to elevate your brand identity, showcase products, and convert viewers into customers.</p>
+        <p>High-impact promotional videos designed to elevate your brand identity, showcase products, and convert viewers.</p>
+        <span class="starting-rate">Starting from custom quote (Half/Full Day)</span>
         <ul class="deliverables">
           <li><i class="fa-solid fa-check"></i> Creative Concept &amp; Scripting</li>
           <li><i class="fa-solid fa-check"></i> 4K Cinema Camera &amp; Lighting Setup</li>
@@ -81,18 +131,18 @@
         </a>
       </article>
 
-      <!-- Service 2 -->
       <article class="service-card" data-category="social">
         <div class="card-top">
           <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
           <span class="service-number">02</span>
         </div>
         <h2>Social Media Reels &amp; TikToks</h2>
-        <p>Fast-paced, scroll-stopping vertical videos tailored for Instagram Reels, TikTok, and YouTube Shorts to grow your audience.</p>
+        <p>Fast-paced vertical videos tailored for Instagram Reels, TikTok, and YouTube Shorts.</p>
+        <span class="starting-rate">Starting from batch packages</span>
         <ul class="deliverables">
           <li><i class="fa-solid fa-check"></i> Hook-Driven Dynamic Editing</li>
           <li><i class="fa-solid fa-check"></i> Custom Captions &amp; Motion Graphics</li>
-          <li><i class="fa-solid fa-check"></i> Monthly Content Batch Packages</li>
+          <li><i class="fa-solid fa-check"></i> 16:9 &amp; 9:16 Export Options</li>
         </ul>
         <a href="contact.html?service=Social%20Media%20Reels%20%2F%20TikTok" class="book-link">
           <span>Book This Service</span>
@@ -100,14 +150,14 @@
         </a>
       </article>
 
-      <!-- Service 3 -->
       <article class="service-card" data-category="events">
         <div class="card-top">
           <div class="service-icon"><i class="fa-solid fa-music"></i></div>
           <span class="service-number">03</span>
         </div>
         <h2>Music Videos &amp; Artist Visuals</h2>
-        <p>Visually striking narrative and performance music videos with stylized lighting, gimbal movement, and rhythm-matched cuts.</p>
+        <p>Narrative and performance music videos with stylized lighting, gimbal movement, and rhythm-matched cuts.</p>
+        <span class="starting-rate">Starting from project brief</span>
         <ul class="deliverables">
           <li><i class="fa-solid fa-check"></i> Location Scouting &amp; Moodboards</li>
           <li><i class="fa-solid fa-check"></i> Multi-Angle Performance Coverage</li>
@@ -119,18 +169,18 @@
         </a>
       </article>
 
-      <!-- Service 4 -->
       <article class="service-card" data-category="events">
         <div class="card-top">
           <div class="service-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
           <span class="service-number">04</span>
         </div>
         <h2>Weddings &amp; Live Events</h2>
-        <p>Unobtrusive, documentary-style filming that captures genuine emotion, speeches, and energy from concerts, conferences, and weddings.</p>
+        <p>Documentary-style filming capturing emotion, speeches, and energy from concerts, conferences, and weddings.</p>
+        <span class="starting-rate">Starting from half-day coverage</span>
         <ul class="deliverables">
           <li><i class="fa-solid fa-check"></i> 3–5 Minute Cinematic Highlight Film</li>
-          <li><i class="fa-solid fa-check"></i> Full Ceremony / Keynote Speeches</li>
-          <li><i class="fa-solid fa-check"></i> Clean Wireless Lapel &amp; Board Audio</li>
+          <li><i class="fa-solid fa-check"></i> Key Moments &amp; Speech Capture</li>
+          <li><i class="fa-solid fa-check"></i> Clean Wireless Audio Sync</li>
         </ul>
         <a href="contact.html?service=Event%20%2F%20Wedding" class="book-link">
           <span>Book This Service</span>
@@ -138,18 +188,18 @@
         </a>
       </article>
 
-      <!-- Service 5 -->
       <article class="service-card" data-category="commercial">
         <div class="card-top">
           <div class="service-icon"><i class="fa-solid fa-helicopter"></i></div>
           <span class="service-number">05</span>
         </div>
         <h2>Aerial Drone Cinematography</h2>
-        <p>Sweeping 4K aerial establishing shots for real estate, tourism, resorts, construction progress, and outdoor productions.</p>
+        <p>Sweeping 4K aerial establishing shots for real estate, tourism, resorts, and outdoor productions.</p>
+        <span class="starting-rate">Add-on or standalone flight block</span>
         <ul class="deliverables">
-          <li><i class="fa-solid fa-check"></i> Smooth 4K/60fps Aerial Footage</li>
+          <li><i class="fa-solid fa-check"></i> Smooth 4K Aerial Footage</li>
           <li><i class="fa-solid fa-check"></i> Property &amp; Landscape Flyovers</li>
-          <li><i class="fa-solid fa-check"></i> Raw D-Log or Color-Graded Delivery</li>
+          <li><i class="fa-solid fa-check"></i> Color-Graded Delivery</li>
         </ul>
         <a href="contact.html?service=Drone%20Cinematography" class="book-link">
           <span>Book This Service</span>
@@ -157,18 +207,18 @@
         </a>
       </article>
 
-      <!-- Service 6 -->
       <article class="service-card" data-category="post">
         <div class="card-top">
           <div class="service-icon"><i class="fa-solid fa-sliders"></i></div>
           <span class="service-number">06</span>
         </div>
         <h2>Video Editing &amp; Color Grading</h2>
-        <p>Already have raw footage? Send us your files for professional narrative assembly, sound mixing, and theatrical color correction.</p>
+        <p>Already have raw footage? Send it over for narrative assembly, sound mixing, and color grading.</p>
+        <span class="starting-rate">Starting from per-project edit</span>
         <ul class="deliverables">
           <li><i class="fa-solid fa-check"></i> DaVinci Resolve Color Grading</li>
           <li><i class="fa-solid fa-check"></i> Sound Design &amp; Audio Cleanup</li>
-          <li><i class="fa-solid fa-check"></i> Multi-Aspect Ratio Exports (16:9 &amp; 9:16)</li>
+          <li><i class="fa-solid fa-check"></i> Multi-Aspect Ratio Exports</li>
         </ul>
         <a href="contact.html?service=Editing%20%26%20Color%20Grading" class="book-link">
           <span>Book This Service</span>
@@ -177,54 +227,50 @@
       </article>
     </section>
 
-    <!-- Workflow Section -->
     <section class="workflow-section">
       <div class="workflow-header">
-        <h2>How We Work</h2>
+        <h2 class="maini">How We Work</h2>
         <p>A streamlined 4-step process from idea to final delivery.</p>
       </div>
-      
       <div class="workflow-steps">
         <div class="step-card">
           <span class="step-tag">STEP 01</span>
           <h3>Discovery &amp; Concept</h3>
-          <p>We align on your goals, target audience, creative direction, and shoot schedule.</p>
+          <p>We align on your goals, audience, creative direction, and shoot schedule.</p>
         </div>
-
         <div class="step-card">
           <span class="step-tag">STEP 02</span>
           <h3>Production &amp; Filming</h3>
-          <p>On-location filming using cinema cameras, stabilizers, prime lenses, and pro lighting.</p>
+          <p>On-location filming using cinema cameras, stabilizers, lenses, and pro lighting.</p>
         </div>
-
         <div class="step-card">
           <span class="step-tag">STEP 03</span>
           <h3>Edit, Sound &amp; Color</h3>
-          <p>We cut the story, mix crisp audio, and apply cinematic color grading to set the mood.</p>
+          <p>We cut the story, mix crisp audio, and apply color grading to set the mood.</p>
         </div>
-
         <div class="step-card">
           <span class="step-tag">STEP 04</span>
           <h3>Review &amp; Delivery</h3>
-          <p>You review the draft, request any final tweaks, and receive ready-to-post 4K masters.</p>
+          <p>You review the draft, request revisions, and receive ready-to-post masters.</p>
         </div>
       </div>
     </section>
 
-    <!-- CTA Banner -->
     <section class="cta-banner">
       <div class="cta-content">
-        <h2>Ready to bring your vision to life?</h2>
+        <h2 class="maini">Ready to bring your vision to life?</h2>
         <p>Let's discuss your project details and schedule your shoot.</p>
       </div>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Book a Shoot</a>
       </div>
-    </section> 
+    </section>
 
     <footer>
-      <p>&copy; 2026 minovis <span>FILMS</span>. All rights reserved.</p>
+      <p class="headf">&copy; 2026 minovis <span>FILMS</span>. All rights reserved.</p>
     </footer>
   </main>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
